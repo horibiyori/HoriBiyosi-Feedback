@@ -1,0 +1,74 @@
+name: 要望・機能リクエスト
+description: HoriBiyoriにほしい機能や改善案を提案します
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ほりびよりへの要望ありがとうございます。
+        すぐに実装できるとは限りませんが、今後の改善の参考にします。
+
+  - type: textarea
+    id: feature
+    attributes:
+      label: ほしい機能
+      description: どんな機能がほしいかを書いてください。
+      placeholder: 例）ガチャ履歴をGUIから見られるようにしてほしい
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 解決したい困りごと
+      description: その機能があると何が楽になるかを書いてください。
+      placeholder: 例）何を引いたか後から確認できない
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 具体的な動き
+      description: 画面や操作の流れなど、イメージがあれば書いてください。
+      placeholder: |
+        例）
+        /seichi からガチャを開く
+        履歴ボタンを押す
+        最近の結果が一覧で見える
+    validations:
+      required: false
+
+  - type: dropdown
+    id: gui_needed
+    attributes:
+      label: GUIで必要ですか？
+      options:
+        - はい、GUIで使いたいです
+        - いいえ、GUIでなくてもよいです
+        - 分かりません
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 優先度
+      description: あなたの感覚で選んでください。
+      options:
+        - 低め
+        - 普通
+        - 高め
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: 参考画像、似た機能、追加の説明があれば書いてください。
+      placeholder: 例）似たUIのスクリーンショットを添付します
+    validations:
+      required: false

@@ -1,0 +1,88 @@
+name: サポート依頼
+description: 困っていることや個別確認が必要な内容を相談します
+title: "[Support]: "
+labels:
+  - support
+body:
+  - type: markdown
+    attributes:
+      value: |
+        困っていることを分かる範囲で書いてください。
+
+        個人情報、認証情報、IPアドレス、通報、悪用可能な不具合、公開しづらい内容はDiscordサポートへお願いします。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 困っていること
+      description: 何に困っているかを書いてください。
+      placeholder: 例）ガチャ券を受け取ったはずなのに見つからない
+    validations:
+      required: true
+
+  - type: input
+    id: minecraft_id
+    attributes:
+      label: Minecraft ID
+      description: 対応に必要な場合だけ書いてください。公開したくない場合はDiscordサポートへお願いします。
+      placeholder: 例）HoriPlayer
+    validations:
+      required: false
+
+  - type: input
+    id: occurred_at
+    attributes:
+      label: 発生日時
+      description: 分かる範囲で書いてください。
+      placeholder: 例）2026-05-30 22:00ごろ
+    validations:
+      required: false
+
+  - type: dropdown
+    id: feature
+    attributes:
+      label: 関係する機能
+      description: 近いものを選んでください。
+      multiple: true
+      options:
+        - ガチャ
+        - ほりスタック
+        - HoriItem
+        - マナ
+        - 範囲破壊
+        - GUI
+        - 称号
+        - その他
+    validations:
+      required: true
+
+  - type: dropdown
+    id: individual_support
+    attributes:
+      label: 個別対応が必要ですか？
+      description: インベントリ確認、プレイヤーデータ確認、通報などが必要な場合は「はい」を選んでください。
+      options:
+        - いいえ、公開Issueで相談できます
+        - はい、個別対応が必要です
+        - 分かりません
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: public_ok
+    attributes:
+      label: 公開できる内容ですか？
+      options:
+        - label: このIssueに書いた内容は公開されても問題ありません。
+          required: true
+        - label: 公開できない内容はDiscordサポートへ送る必要があることを確認しました。
+          required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: ほかに伝えたいことがあれば書いてください。
+      placeholder: 例）スクリーンショットを添付します
+    validations:
+      required: false

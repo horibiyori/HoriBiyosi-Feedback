@@ -1,0 +1,108 @@
+name: バグ報告
+description: HoriBiyoriで起きた不具合を報告します
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        報告ありがとうございます。
+
+        個人情報、認証情報、IPアドレス、悪用可能な不具合の詳しい手順は公開Issueに書かないでください。
+        公開しづらい内容や緊急の内容はDiscordサポートへお願いします。
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: バグ概要
+      description: 何が起きたかを短く書いてください。
+      placeholder: 例）ほりスタックGUIで取り出しボタンを押しても反応しない
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: 同じ状態を再現するための手順を書いてください。
+      placeholder: |
+        1. /seichi を開く
+        2. ほりスタックを開く
+        3. 取り出しボタンを押す
+        4. 反応しない
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待した動作
+      description: 本来どう動いてほしかったかを書いてください。
+      placeholder: 例）ボタンを押すとブロックがインベントリに入る
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の動作
+      description: 実際に起きたことを書いてください。
+      placeholder: 例）音だけ鳴ってアイテムが増えなかった
+    validations:
+      required: true
+
+  - type: input
+    id: occurred_at
+    attributes:
+      label: 発生日時
+      description: 分かる範囲で書いてください。
+      placeholder: 例）2026-05-30 21:30ごろ
+    validations:
+      required: false
+
+  - type: dropdown
+    id: feature
+    attributes:
+      label: 関係する機能
+      description: 近いものを選んでください。
+      multiple: true
+      options:
+        - ガチャ
+        - ほりスタック
+        - HoriItem
+        - マナ
+        - 範囲破壊
+        - GUI
+        - 称号
+        - その他
+    validations:
+      required: true
+
+  - type: textarea
+    id: media
+    attributes:
+      label: スクリーンショット / 動画
+      description: 画像や動画があれば貼ってください。
+      placeholder: ここにドラッグ&ドロップできます
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: ほかに伝えたいことがあれば書いてください。
+      placeholder: 例）再ログイン後も同じでした
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 公開Issueの確認
+      options:
+        - label: 個人情報、認証情報、IPアドレス、悪用可能な不具合の詳しい手順を含めていません。
+          required: true
+        - label: 公開しづらい内容はDiscordサポートへ送る必要があることを確認しました。
+          required: true
